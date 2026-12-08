@@ -161,10 +161,16 @@ El `.jar` lleva las bibliotecas nativas de JavaFX del sistema operativo en el qu
 | Un cambio en un `.fxml` no aparece al ejecutar | Quedó una versión compilada anterior. | `.\mvnw.cmd clean verify` o *Build*, *Rebuild Project*. |
 | `Error: JavaFX runtime components are missing` (o `faltan los componentes de JavaFX runtime`) | Se ejecutó la clase `edu.uni.App` directamente, por ejemplo con `java -cp`. | Ejecutar con `java -jar`, que arranca por `edu.uni.Launcher` (paso 8). |
 | `'java' no se reconoce como nombre de un cmdlet` | La carpeta `bin` del JDK no está en el `Path`. | Agregar `%JAVA_HOME%\bin` al `Path` o escribir la ruta completa de `java.exe`. |
+| `Operating system error 5(Access is denied)` al restaurar el `.bak` | El servicio de SQL Server no puede leer la carpeta donde está el archivo. | Copiar el `.bak` a la carpeta `Backup` de la instancia ([`db-backup/README.md`](db-backup/README.md)). |
+| `The database was backed up on a server running version 17.00...` | La instancia es anterior a SQL Server 2025. | Crear la base con los scripts de `db-backup/` (paso 5). |
 
 ## Backup de la base de datos
 
-El respaldo de la base `UNI_Matricula` se guarda en la carpeta [`db-backup/`](db-backup/) con el nombre `UNI_Matricula.bak`. Para restaurarlo en SQL Server Management Studio: clic derecho en *Bases de datos*, *Restaurar base de datos*, *Dispositivo* y seleccionar el archivo. Si el respaldo supera el límite de GitHub, la carpeta contendrá un `RUTA.txt` con el enlace de descarga.
+El respaldo completo de la base `UNI_Matricula` está en la carpeta [`db-backup/`](db-backup/), con el nombre exacto `UNI_Matricula.bak` (4,55 MB). Es la base final que usa la aplicación, con los datos de ejemplo del periodo 2026-2. Se comprobó restaurándolo en una base aparte y corriendo contra ella las 64 pruebas del proyecto.
+
+Para restaurarlo en SQL Server Management Studio, copie el archivo a la carpeta `Backup` de la instancia. Luego haga clic derecho en *Bases de datos*, elija *Restaurar base de datos* y *Dispositivo*, y seleccione el archivo.
+
+Se generó con SQL Server 2025 y se restaura en esa versión o en una posterior. Para versiones anteriores, los scripts de la misma carpeta crean una base idéntica. Los pasos completos y el comando `RESTORE DATABASE` están en [`db-backup/README.md`](db-backup/README.md).
 
 ## Flujo de ramas: GitHub Flow
 

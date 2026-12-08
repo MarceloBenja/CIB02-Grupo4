@@ -24,6 +24,8 @@ Esta carpeta reúne la documentación que exige la entrega final de la Semana 15
 | `calidad/capturas/Matricula_Confirmar.png`, `Matricula_Registrada_Aviso.png`, `Matricula_Registrada.png` | Confirmación antes de matricular, aviso de matrícula registrada y la pantalla actualizada (CA-02 y CA-05). |
 | `calidad/capturas/Matricula_Sin_Vacantes.png`, `Matricula_Repetida.png` | Rechazos por sección sin vacantes y por curso ya matriculado (CA-03 y CA-04). |
 | `calidad/capturas/Matricula_Registros.png` | El responsable de registros busca a una estudiante por su código (CA-06). |
+| `calidad/capturas/Oferta_Todas.png` | Consulta de la oferta académica 2026-2: las 9 secciones con docente, horario y vacantes, y en gris las que no tienen vacantes (CA-07). |
+| `calidad/capturas/Oferta_Buscar_Vacantes.png`, `Oferta_Ciclo.png`, `Oferta_Sin_Resultados.png` | Filtros de la consulta: búsqueda sin tildes con solo secciones con vacantes, filtro por ciclo y una búsqueda sin resultados (CA-08 a CA-10). |
 | `calidad/Autoevaluacion.md` | Estado del proyecto frente a 28 criterios de análisis, diseño, codificación, pruebas y mantenimiento, con la evidencia o la carencia de cada uno. |
 | `calidad/Deuda_Tecnica.md` | Registro de siete deudas técnicas priorizadas, con el costo de convivir con cada una y el de resolverla. |
 | `planificacion/Plan_del_Proyecto.md` | EDT, estimación por tres puntos, red PERT con la ruta crítica y las holguras, cronograma de Gantt y seguimiento al 7 de diciembre. |

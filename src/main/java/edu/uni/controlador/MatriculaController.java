@@ -42,14 +42,6 @@ public class MatriculaController implements Initializable {
     @FXML private Label lblCreditos;
     @FXML private Label lblOferta;
     @FXML private TableView<SeccionOferta> tablaOferta;
-    @FXML private TableColumn<SeccionOferta, String> colCodigo;
-    @FXML private TableColumn<SeccionOferta, String> colCurso;
-    @FXML private TableColumn<SeccionOferta, Integer> colCiclo;
-    @FXML private TableColumn<SeccionOferta, Integer> colCreditos;
-    @FXML private TableColumn<SeccionOferta, String> colSeccion;
-    @FXML private TableColumn<SeccionOferta, String> colDocente;
-    @FXML private TableColumn<SeccionOferta, String> colHorario;
-    @FXML private TableColumn<SeccionOferta, String> colVacantes;
     @FXML private TableView<MatriculaActiva> tablaMatriculas;
     @FXML private TableColumn<MatriculaActiva, String> colMatCodigo;
     @FXML private TableColumn<MatriculaActiva, String> colMatCurso;
@@ -65,14 +57,7 @@ public class MatriculaController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle recursos) {
-        Columnas.texto(colCodigo, SeccionOferta::codigoCurso);
-        Columnas.texto(colCurso, SeccionOferta::nombreCurso);
-        Columnas.numero(colCiclo, SeccionOferta::ciclo);
-        Columnas.numero(colCreditos, SeccionOferta::creditos);
-        Columnas.texto(colSeccion, SeccionOferta::letra);
-        Columnas.texto(colDocente, SeccionOferta::docente);
-        Columnas.texto(colHorario, SeccionOferta::horario);
-        Columnas.texto(colVacantes, SeccionOferta::vacantesTexto);
+        TablaOferta.preparar(tablaOferta);
         Columnas.texto(colMatCodigo, MatriculaActiva::codigoCurso);
         Columnas.texto(colMatCurso, MatriculaActiva::nombreCurso);
         Columnas.texto(colMatSeccion, MatriculaActiva::letra);

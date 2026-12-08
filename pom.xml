@@ -31,6 +31,13 @@
             <artifactId>mssql-jdbc</artifactId>
             <version>12.6.2.jre11</version>
         </dependency>
+        <dependency>
+            <!-- Pruebas unitarias; no entra en el .jar porque su alcance es test. -->
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.4</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -42,6 +49,12 @@
                 <configuration>
                     <release>21</release>
                 </configuration>
+            </plugin>
+            <plugin>
+                <!-- La versión por defecto de Maven (2.12) no reconoce JUnit 5. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
             </plugin>
             <plugin>
                 <groupId>org.openjfx</groupId>

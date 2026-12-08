@@ -1,6 +1,6 @@
 # Autoevaluación frente a los criterios de las cinco etapas
 
-Estado del proyecto al 7 de diciembre de 2026, revisado contra los criterios de análisis, diseño, codificación, pruebas y mantenimiento de la Semana 13. Cada criterio se marca como **Cumple**, **En parte** o **No cumple**, con la evidencia que lo respalda o la carencia que lo impide. Las carencias que cuestan trabajo en cada cambio pasan al [registro de deuda técnica](Deuda_Tecnica.md).
+Estado del proyecto al 8 de diciembre de 2026, revisado contra los criterios de análisis, diseño, codificación, pruebas y mantenimiento de la Semana 13. Cada criterio se marca como **Cumple**, **En parte** o **No cumple**, con la evidencia que lo respalda o la carencia que lo impide. Las carencias que cuestan trabajo en cada cambio pasan al [registro de deuda técnica](Deuda_Tecnica.md).
 
 ## Análisis
 
@@ -20,7 +20,7 @@ Estado del proyecto al 7 de diciembre de 2026, revisado contra los criterios de 
 | Capas separadas (MVC) | Cumple | Paquetes `modelo`, `controlador` y `datos`, y vistas FXML. Ningún controlador escribe SQL. |
 | Alta cohesión | Cumple | Cada controlador atiende una pantalla, cada DAO una tabla, y `ConexionBD` y `ClaveSegura` tienen una sola responsabilidad. |
 | Bajo acoplamiento e inversión de dependencias | No cumple | Los controladores crean sus DAO con `new` y dependen de clases concretas. Sin interfaces, no se puede probar un controlador sin SQL Server. |
-| Modelo independiente de la interfaz | No cumple | `Curso` usa propiedades de JavaFX (`StringProperty`, `IntegerProperty`), así que el modelo depende de la biblioteca de la interfaz. Las clases nuevas (`SeccionOferta`, `MatriculaActiva`) ya usan tipos simples de Java. |
+| Modelo independiente de la interfaz | No cumple | `Curso` usa propiedades de JavaFX (`StringProperty`, `IntegerProperty`), así que el modelo depende de la biblioteca de la interfaz. Las clases nuevas (`SeccionOferta`, `MatriculaActiva`, `FiltroOferta`) ya usan tipos simples de Java. |
 | Complejidad ciclomática de 10 o menos | En parte | Revisados a mano, ningún método pasa de 10 caminos, pero ninguna herramienta lo mide en cada cambio. |
 | Diagramas de diseño al día | En parte | Hay 4 de los 7 tipos de diagramas UML; faltan paquetes, actividades y estados. |
 
@@ -39,7 +39,7 @@ Estado del proyecto al 7 de diciembre de 2026, revisado contra los criterios de 
 | Criterio | Estado | Evidencia o carencia |
 |---|---|---|
 | Casos derivados de requisitos con una técnica declarada | En parte | HU-02 y RF-01 con HU-04 tienen casos de partición de equivalencia y valores límite ([casos de prueba](Casos_de_Prueba.md)). El resto de las historias no. |
-| Repetibles y automatizados | En parte | Los 46 casos de las reglas corren en cada solicitud. Los 5 de `MatriculaDAO` son automáticos, pero solo corren donde hay SQL Server; las pantallas se prueban a mano. |
+| Repetibles y automatizados | En parte | Los 59 casos de las reglas y del filtro de la oferta corren en cada solicitud. Los 5 de `MatriculaDAO` son automáticos, pero solo corren donde hay SQL Server; las pantallas se prueban a mano. |
 | Resultado esperado definido antes de ejecutar | Cumple | Cada caso declara el mensaje exacto que espera. |
 | Cobertura acordada alcanzada | No cumple | La definición de terminado de la Semana 6 pedía 70 % de cobertura y no se mide: el proyecto no tiene JaCoCo. |
 | Regresión permanente | En parte | Las pruebas corren en cada solicitud, pero los defectos ya corregidos, como el error al borrar un curso con secciones, no dejaron una prueba. |

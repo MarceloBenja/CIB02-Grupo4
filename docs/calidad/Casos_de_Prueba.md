@@ -6,7 +6,7 @@ Los casos de las secciones 1 y 2 se diseñaron con dos técnicas de caja negra, 
 - `src/test/java/edu/uni/modelo/ReglasMatriculaTest.java` (casos CM)
 - `src/test/java/edu/uni/datos/MatriculaDAOTest.java` (casos IT, con SQL Server; sección 3)
 
-Para ejecutarlas: `.\mvnw.cmd test`. GitHub Actions también las ejecuta en cada solicitud de cambios, porque el workflow "Compilar" corre `mvnw verify`. Los casos IT necesitan `db.properties` y una base `UNI_Matricula`; donde no existen, como en GitHub Actions, JUnit los marca como omitidos.
+Para ejecutarlas: `.\mvnw.cmd test`. GitHub Actions también las ejecuta en cada solicitud de cambios, porque el workflow "Compilar" corre `mvnw verify`. Los casos IT necesitan `db.properties` y una base `UNI_Matricula`. Donde no existen, como en GitHub Actions, no se ejecutan, y Maven informa `MatriculaDAOTest` con 0 pruebas.
 
 Las reglas están en `ReglasCurso` y `ReglasMatricula` (paquete `edu.uni.modelo`), fuera de los controladores, para poder probarlas sin abrir la pantalla ni la base de datos.
 
@@ -113,7 +113,7 @@ Se ejecutaron a mano el 7 de diciembre de 2026 con la aplicación empaquetada (`
 
 ## 5. Resultado de la ejecución
 
-`.\mvnw.cmd clean verify` del 7 de diciembre de 2026, en una computadora con SQL Server: **51 pruebas, 0 fallos** (35 de `ReglasCursoTest`, 11 de `ReglasMatriculaTest` y 5 de `MatriculaDAOTest`). En GitHub Actions corren las 46 primeras y las 5 de integración quedan omitidas.
+`.\mvnw.cmd clean verify` del 7 de diciembre de 2026, en una computadora con SQL Server: **51 pruebas, 0 fallos** (35 de `ReglasCursoTest`, 11 de `ReglasMatriculaTest` y 5 de `MatriculaDAOTest`). En GitHub Actions, la solicitud #13 corrió las 46 primeras (`Tests run: 46, Failures: 0`) y `MatriculaDAOTest` aparece con 0 pruebas, porque se detiene antes de crear sus datos.
 
 Para comprobar que los casos encuentran defectos, y no solo confirman que el código anda, se cambió a propósito el código y se volvieron a ejecutar las pruebas:
 

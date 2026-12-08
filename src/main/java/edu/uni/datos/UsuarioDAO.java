@@ -27,7 +27,7 @@ public class UsuarioDAO {
     public Optional<Usuario> autenticar(String usuario, char[] clave) throws SQLException {
         String sql = "SELECT idUsuario, usuario, rol, sal, claveHash, iteraciones "
                 + "FROM Usuario WHERE usuario = ? AND activo = 1";
-        try (Connection con = ConexionBD.obtener();
+        try (Connection con = ConexionBD.abrir();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, usuario);
             try (ResultSet rs = ps.executeQuery()) {

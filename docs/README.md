@@ -19,3 +19,7 @@ Esta carpeta reúne la documentación que exige la entrega final de la Semana 15
 | `uml/Sistema_Matricula_Universitaria.png` | Casos de uso de sistema del Sistema de Matrícula (CU-01 a CU-10): Registrar matrícula incluye Verificar cruce de horarios; Emitir constancia extiende Registrar matrícula y Exportar lista extiende Consultar lista de matriculados. |
 | `uml/Secuencia_Registrar_Curso.png` | Secuencia de CU-07 al registrar un curso, tal como la implementan `CursoController.onGuardar`, `CursoDAO.insertar` y `CursoDAO.listar`. |
 | `uml/Arquitectura_Sistema_Matricula.png` | Componentes de la aplicación: vistas FXML, controladores, acceso a datos y SQL Server por JDBC, más el modelo que usan los controladores y los DAO. |
+| `despliegue/Jar_Construccion.png` | Salida de `.\mvnw.cmd clean package`: `maven-shade-plugin` incluye JavaFX y el driver de SQL Server en el `.jar` y termina con BUILD SUCCESS (guía 11). |
+| `despliegue/Jar_Ejecucion_Consola.png` | El `.jar` ejecutado con `java` en una carpeta fuera del proyecto: con `java -cp` y la clase `App` falta JavaFX; con `java -jar`, que arranca por `Launcher`, la aplicación abre. |
+| `despliegue/Jar_Inicio_Sesion.png` | Ventana de inicio de sesión abierta desde el `.jar`, sin IntelliJ ni Maven. |
+| `despliegue/Jar_Ventana_Principal.png` | Ventana principal tras iniciar sesión con el usuario de prueba `registros`: el `.jar` se conecta a SQL Server con el `db.properties` de la carpeta. |

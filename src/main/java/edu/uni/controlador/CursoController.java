@@ -2,6 +2,7 @@ package edu.uni.controlador;
 
 import edu.uni.datos.CursoDAO;
 import edu.uni.modelo.Curso;
+import edu.uni.modelo.ReglasCurso;
 import java.net.URL;
 import java.sql.SQLException;
 import java.util.Locale;
@@ -17,12 +18,6 @@ import javafx.scene.control.TextField;
 /** Controla la pantalla de mantenimiento de cursos de la oferta académica (HU-02, CU-07). */
 public class CursoController implements Initializable {
     private static final System.Logger LOG = System.getLogger(CursoController.class.getName());
-    private static final int CODIGO_MAX = 10;
-    private static final int NOMBRE_MAX = 100;
-    private static final int CREDITOS_MIN = 1;
-    private static final int CREDITOS_MAX = 6;
-    private static final int CICLO_MIN = 1;
-    private static final int CICLO_MAX = 10;
 
     @FXML private TableView<Curso> tablaCursos;
     @FXML private TableColumn<Curso, String> colCodigo;
@@ -80,7 +75,8 @@ public class CursoController implements Initializable {
 
     @FXML
     private void onGuardar() {
-        String error = validar();
+        String error = ReglasCurso.validar(txtCodigo.getText(), txtNombre.getText(),
+                txtCreditos.getText(), txtCiclo.getText());
         if (error != null) {
             Avisos.mostrar(Alert.AlertType.WARNING, error);
             return;
@@ -137,35 +133,6 @@ public class CursoController implements Initializable {
                 txtNombre.getText().strip(),
                 Integer.parseInt(txtCreditos.getText().strip()),
                 Integer.parseInt(txtCiclo.getText().strip()));
-    }
-
-    /** Devuelve el primer problema del formulario, o null si los datos son válidos. */
-    private String validar() {
-        String codigo = txtCodigo.getText().strip();
-        String nombre = txtNombre.getText().strip();
-        if (codigo.isEmpty() || nombre.isEmpty()) {
-            return "El código y el nombre son obligatorios.";
-        }
-        if (codigo.length() > CODIGO_MAX || nombre.length() > NOMBRE_MAX) {
-            return "El código admite hasta " + CODIGO_MAX + " caracteres y el nombre hasta "
-                    + NOMBRE_MAX + ".";
-        }
-        if (!enRango(txtCreditos.getText(), CREDITOS_MIN, CREDITOS_MAX)) {
-            return "Los créditos deben ser un número entero de " + CREDITOS_MIN + " a " + CREDITOS_MAX + ".";
-        }
-        if (!enRango(txtCiclo.getText(), CICLO_MIN, CICLO_MAX)) {
-            return "El ciclo debe ser un número entero de " + CICLO_MIN + " a " + CICLO_MAX + ".";
-        }
-        return null;
-    }
-
-    private static boolean enRango(String texto, int minimo, int maximo) {
-        try {
-            int valor = Integer.parseInt(texto.strip());
-            return valor >= minimo && valor <= maximo;
-        } catch (NumberFormatException e) {
-            return false;
-        }
     }
 
     /** Muestra un mensaje genérico y deja el detalle técnico en el registro, como pide la guía 5. */

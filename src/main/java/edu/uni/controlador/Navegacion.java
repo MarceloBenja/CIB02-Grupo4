@@ -14,8 +14,8 @@ public final class Navegacion {
     private static final String TITULO = "Sistema de Matrícula Universitaria";
     private static final double ANCHO_LOGIN = 420;
     private static final double ALTO_LOGIN = 340;
-    private static final double ANCHO_PRINCIPAL = 900;
-    private static final double ALTO_PRINCIPAL = 600;
+    private static final double ANCHO_PRINCIPAL = 1100;
+    private static final double ALTO_PRINCIPAL = 680;
 
     private Navegacion() {
     }

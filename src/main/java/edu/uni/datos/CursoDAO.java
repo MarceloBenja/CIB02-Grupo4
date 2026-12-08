@@ -26,7 +26,7 @@ public class CursoDAO {
     public ObservableList<Curso> listar() throws SQLException {
         ObservableList<Curso> lista = FXCollections.observableArrayList();
         String sql = "SELECT idCurso, codigo, nombre, creditos, ciclo FROM Curso ORDER BY ciclo, codigo";
-        try (Connection con = ConexionBD.obtener();
+        try (Connection con = ConexionBD.abrir();
              PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
@@ -45,7 +45,7 @@ public class CursoDAO {
      */
     public void insertar(Curso curso) throws SQLException {
         String sql = "INSERT INTO Curso (codigo, nombre, creditos, ciclo) VALUES (?, ?, ?, ?)";
-        try (Connection con = ConexionBD.obtener();
+        try (Connection con = ConexionBD.abrir();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, curso.getCodigo());
             ps.setString(2, curso.getNombre());
@@ -63,7 +63,7 @@ public class CursoDAO {
      */
     public void actualizar(Curso curso) throws SQLException {
         String sql = "UPDATE Curso SET codigo = ?, nombre = ?, creditos = ?, ciclo = ? WHERE idCurso = ?";
-        try (Connection con = ConexionBD.obtener();
+        try (Connection con = ConexionBD.abrir();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, curso.getCodigo());
             ps.setString(2, curso.getNombre());
@@ -84,7 +84,7 @@ public class CursoDAO {
      */
     public void eliminar(int idCurso) throws SQLException {
         String sql = "DELETE FROM Curso WHERE idCurso = ?";
-        try (Connection con = ConexionBD.obtener();
+        try (Connection con = ConexionBD.abrir();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, idCurso);
             if (ps.executeUpdate() == 0) {

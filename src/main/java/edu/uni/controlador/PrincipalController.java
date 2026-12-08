@@ -17,11 +17,15 @@ import javafx.stage.Stage;
 public class PrincipalController {
     private static final System.Logger LOG = System.getLogger(PrincipalController.class.getName());
     private static final String VISTA_CURSOS = "/edu/uni/vista/Curso.fxml";
+    private static final String VISTA_MATRICULA = "/edu/uni/vista/Matricula.fxml";
 
     @FXML private BorderPane panelPrincipal;
     @FXML private Label lblSesion;
     @FXML private MenuItem itemCursos;
     @FXML private MenuItem itemSecciones;
+    @FXML private MenuItem itemRegistrarMatricula;
+
+    private Usuario usuario;
 
     /**
      * Prepara la ventana para el usuario que inició sesión. Solo el responsable de registros y el
@@ -31,11 +35,13 @@ public class PrincipalController {
      * @param usuario usuario autenticado
      */
     public void iniciarSesion(Usuario usuario) {
+        this.usuario = usuario;
         lblSesion.setText("Sesión iniciada: " + usuario.getUsuario() + " ("
                 + usuario.getRol().getDescripcion() + ")");
         boolean gestionaOferta = usuario.getRol().puedeGestionarOferta();
         itemCursos.setDisable(!gestionaOferta);
         itemSecciones.setDisable(!gestionaOferta);
+        itemRegistrarMatricula.setDisable(!usuario.getRol().puedeMatricular());
     }
 
     @FXML
@@ -65,12 +71,37 @@ public class PrincipalController {
     @FXML
     private void onCursos() {
         try {
-            Parent vista = FXMLLoader.load(PrincipalController.class.getResource(VISTA_CURSOS));
-            panelPrincipal.setCenter(vista);
+            mostrarVista(VISTA_CURSOS);
         } catch (IOException e) {
             LOG.log(System.Logger.Level.ERROR, "No se pudo abrir la vista de cursos", e);
             Avisos.mostrar(Alert.AlertType.ERROR, "No se pudo abrir la pantalla de cursos.");
         }
+    }
+
+    /** Muestra la pantalla para registrar la matrícula, preparada para el usuario de la sesión. */
+    @FXML
+    private void onRegistrarMatricula() {
+        try {
+            MatriculaController matricula = mostrarVista(VISTA_MATRICULA);
+            matricula.iniciar(usuario);
+        } catch (IOException e) {
+            LOG.log(System.Logger.Level.ERROR, "No se pudo abrir la vista de matrícula", e);
+            Avisos.mostrar(Alert.AlertType.ERROR, "No se pudo abrir la pantalla de matrícula.");
+        }
+    }
+
+    /**
+     * Carga una vista en el centro de la ventana principal.
+     *
+     * @param ruta ruta del archivo FXML
+     * @return el controlador de la vista
+     * @throws IOException si no se puede cargar la vista
+     */
+    private <T> T mostrarVista(String ruta) throws IOException {
+        FXMLLoader cargador = new FXMLLoader(PrincipalController.class.getResource(ruta));
+        Parent vista = cargador.load();
+        panelPrincipal.setCenter(vista);
+        return cargador.getController();
     }
 
     @FXML

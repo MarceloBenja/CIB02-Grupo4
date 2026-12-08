@@ -8,6 +8,9 @@ package edu.uni.modelo;
  */
 public final class ReglasMatricula {
     public static final int LIMITE_CREDITOS = 22;
+    /** Periodo en el que se matricula. Será configurable cuando exista HU-09. */
+    public static final String PERIODO_ACTUAL = "2026-2";
+    public static final String SIN_VACANTES = "La sección no tiene vacantes.";
 
     private ReglasMatricula() {
     }
@@ -22,7 +25,7 @@ public final class ReglasMatricula {
      */
     public static String verificar(int vacantes, int creditosActivos, int creditosCurso) {
         if (vacantes <= 0) {
-            return "La sección no tiene vacantes.";
+            return SIN_VACANTES;
         }
         int total = creditosActivos + creditosCurso;
         if (total > LIMITE_CREDITOS) {

@@ -22,7 +22,7 @@
                 <MenuItem fx:id="itemSecciones" text="Secciones y horarios" onAction="#onEnConstruccion"/>
             </Menu>
             <Menu text="Matrícula">
-                <MenuItem text="Registrar matrícula" onAction="#onEnConstruccion"/>
+                <MenuItem fx:id="itemRegistrarMatricula" text="Registrar matrícula" onAction="#onRegistrarMatricula"/>
                 <MenuItem text="Anular matrícula" onAction="#onEnConstruccion"/>
                 <MenuItem text="Constancia de matrícula" onAction="#onEnConstruccion"/>
             </Menu>

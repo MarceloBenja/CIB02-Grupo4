@@ -20,7 +20,7 @@ Estado del proyecto al 7 de diciembre de 2026, revisado contra los criterios de 
 | Capas separadas (MVC) | Cumple | Paquetes `modelo`, `controlador` y `datos`, y vistas FXML. Ningún controlador escribe SQL. |
 | Alta cohesión | Cumple | Cada controlador atiende una pantalla, cada DAO una tabla, y `ConexionBD` y `ClaveSegura` tienen una sola responsabilidad. |
 | Bajo acoplamiento e inversión de dependencias | No cumple | Los controladores crean sus DAO con `new` y dependen de clases concretas. Sin interfaces, no se puede probar un controlador sin SQL Server. |
-| Modelo independiente de la interfaz | No cumple | `Curso` usa propiedades de JavaFX (`StringProperty`, `IntegerProperty`), así que el modelo depende de la biblioteca de la interfaz. |
+| Modelo independiente de la interfaz | No cumple | `Curso` usa propiedades de JavaFX (`StringProperty`, `IntegerProperty`), así que el modelo depende de la biblioteca de la interfaz. Las clases nuevas (`SeccionOferta`, `MatriculaActiva`) ya usan tipos simples de Java. |
 | Complejidad ciclomática de 10 o menos | En parte | Revisados a mano, ningún método pasa de 10 caminos, pero ninguna herramienta lo mide en cada cambio. |
 | Diagramas de diseño al día | En parte | Hay 4 de los 7 tipos de diagramas UML; faltan paquetes, actividades y estados. |
 
@@ -30,7 +30,7 @@ Estado del proyecto al 7 de diciembre de 2026, revisado contra los criterios de 
 |---|---|---|
 | Conforme al estándar, verificado por una herramienta | No cumple | La guía R01 a R10 de la Semana 7 preveía Spotless, Checkstyle, PMD, SpotBugs y gitleaks en `mvn verify`. Ninguna está configurada: el estándar se revisa de memoria. |
 | Consultas parametrizadas y sin secretos en el código | Cumple | Todas las consultas usan `PreparedStatement`. `db.properties` está en `.gitignore` y nunca entró al historial. |
-| Probado por su autor | En parte | Desde la solicitud #10 las reglas de curso y de matrícula tienen pruebas JUnit. Los DAO y los controladores se prueban solo a mano. |
+| Probado por su autor | En parte | Las reglas de curso y de matrícula tienen pruebas JUnit desde la solicitud #10, y `MatriculaDAO` pruebas de integración desde la #13. `CursoDAO`, `UsuarioDAO` y los controladores se prueban solo a mano. |
 | Integrado con frecuencia | En parte | Las ramas de tablas y de inicio de sesión estuvieron abiertas cerca de dos semanas antes de llegar a main. |
 | Errores no silenciados | Cumple | Cada `SQLException` se registra con `System.Logger` y el usuario ve un mensaje general (guía 5). |
 
@@ -39,7 +39,7 @@ Estado del proyecto al 7 de diciembre de 2026, revisado contra los criterios de 
 | Criterio | Estado | Evidencia o carencia |
 |---|---|---|
 | Casos derivados de requisitos con una técnica declarada | En parte | HU-02 y RF-01 con HU-04 tienen casos de partición de equivalencia y valores límite ([casos de prueba](Casos_de_Prueba.md)). El resto de las historias no. |
-| Repetibles y automatizados | En parte | Los 46 casos JUnit corren en cada solicitud. Las pruebas que necesitan SQL Server son manuales. |
+| Repetibles y automatizados | En parte | Los 46 casos de las reglas corren en cada solicitud. Los 5 de `MatriculaDAO` son automáticos, pero solo corren donde hay SQL Server; las pantallas se prueban a mano. |
 | Resultado esperado definido antes de ejecutar | Cumple | Cada caso declara el mensaje exacto que espera. |
 | Cobertura acordada alcanzada | No cumple | La definición de terminado de la Semana 6 pedía 70 % de cobertura y no se mide: el proyecto no tiene JaCoCo. |
 | Regresión permanente | En parte | Las pruebas corren en cada solicitud, pero los defectos ya corregidos, como el error al borrar un curso con secciones, no dejaron una prueba. |
@@ -52,7 +52,7 @@ Estado del proyecto al 7 de diciembre de 2026, revisado contra los criterios de 
 | Solicitud de cambio registrada por un canal único | Cumple | Cada cambio nace de una historia o tarea en Linear y entra a main por una solicitud en GitHub. |
 | Clasificación del cambio | En parte | Linear distingue historia, tarea técnica y defecto, pero no la clasificación correctivo, adaptativo, perfectivo o preventivo. |
 | Análisis de impacto | En parte | Las capas acotan qué se toca en cada cambio, pero sin matriz de trazabilidad no se sabe qué pruebas revisar. |
-| Regresión antes de aceptar el cambio | En parte | Cada solicitud compila y corre las pruebas unitarias; nada prueba la base de datos. |
+| Regresión antes de aceptar el cambio | En parte | Cada solicitud compila y corre las pruebas unitarias; las que usan la base de datos corren solo en las computadoras del equipo. |
 | Documentación al día | En parte | El README y `docs` se actualizan en cada solicitud, pero los casos CP-01 a CP-16 de la Semana 3 describen la versión web. |
 
 ## Resumen

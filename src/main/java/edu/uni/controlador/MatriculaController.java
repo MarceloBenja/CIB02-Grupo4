@@ -96,6 +96,7 @@ public class MatriculaController implements Initializable {
         }
         txtCodigo.setText(usuario.getUsuario());
         txtCodigo.setEditable(false);
+        txtCodigo.setFocusTraversable(false);
         btnBuscar.setVisible(false);
         btnBuscar.setManaged(false);
         buscar(usuario.getUsuario());

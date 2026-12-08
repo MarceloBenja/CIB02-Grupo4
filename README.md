@@ -32,9 +32,9 @@ El código sigue el patrón Modelo-Vista-Controlador, con una capa de acceso a d
 
 ```
 CIB02-Grupo4/
-├── src/                    código fuente Java (proyecto Maven)
+├── src/                    código fuente Java (main) y pruebas JUnit (test)
 ├── db-backup/              respaldo .bak de la base de datos y scripts de creación
-├── docs/                   documento de sustentación y modelo de Visual Paradigm
+├── docs/                   diagramas UML, plan del proyecto, pruebas y despliegue
 ├── db.properties.example   formato del archivo de conexión
 ├── pom.xml
 └── README.md

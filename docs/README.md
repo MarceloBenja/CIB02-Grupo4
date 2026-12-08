@@ -20,6 +20,11 @@ Esta carpeta reúne la documentación que exige la entrega final de la Semana 15
 | `uml/Secuencia_Registrar_Curso.png` | Secuencia de CU-07 al registrar un curso, tal como la implementan `CursoController.onGuardar`, `CursoDAO.insertar` y `CursoDAO.listar`. |
 | `uml/Arquitectura_Sistema_Matricula.png` | Componentes de la aplicación: vistas FXML, controladores, acceso a datos y SQL Server por JDBC, más el modelo que usan los controladores y los DAO. |
 | `calidad/Casos_de_Prueba.md` | Casos de prueba de HU-02 (registrar un curso) y de RF-01 con HU-04.1 y HU-04.3 (confirmar una matrícula), diseñados con partición de equivalencia y valores límite, con el resultado de su ejecución en JUnit. |
+| `calidad/Autoevaluacion.md` | Estado del proyecto frente a 29 criterios de análisis, diseño, codificación, pruebas y mantenimiento, con la evidencia o la carencia de cada uno. |
+| `calidad/Deuda_Tecnica.md` | Registro de siete deudas técnicas priorizadas, con el costo de convivir con cada una y el de resolverla. |
+| `planificacion/Plan_del_Proyecto.md` | EDT, estimación por tres puntos, red PERT con la ruta crítica y las holguras, cronograma de Gantt y seguimiento al 7 de diciembre. |
+| `planificacion/EDT.png`, `Red_PERT.png`, `Gantt.png` | Imágenes del plan para el documento de sustentación (punto 8.1). |
+| `planificacion/plan.py` | Calcula la red y dibuja las tres imágenes; se vuelve a ejecutar cuando cambia una estimación. |
 | `despliegue/Jar_Construccion.png` | Salida de `.\mvnw.cmd clean package`: `maven-shade-plugin` incluye JavaFX y el driver de SQL Server en el `.jar` y termina con BUILD SUCCESS (guía 11). |
 | `despliegue/Jar_Ejecucion_Consola.png` | El `.jar` ejecutado con `java` en una carpeta fuera del proyecto: con `java -cp` y la clase `App` falta JavaFX; con `java -jar`, que arranca por `Launcher`, la aplicación abre. |
 | `despliegue/Jar_Inicio_Sesion.png` | Ventana de inicio de sesión abierta desde el `.jar`, sin IntelliJ ni Maven. |

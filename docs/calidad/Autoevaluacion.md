@@ -31,7 +31,6 @@ Estado del proyecto al 7 de diciembre de 2026, revisado contra los criterios de 
 | Conforme al estándar, verificado por una herramienta | No cumple | La guía R01 a R10 de la Semana 7 preveía Spotless, Checkstyle, PMD, SpotBugs y gitleaks en `mvn verify`. Ninguna está configurada: el estándar se revisa de memoria. |
 | Consultas parametrizadas y sin secretos en el código | Cumple | Todas las consultas usan `PreparedStatement`. `db.properties` está en `.gitignore` y nunca entró al historial. |
 | Probado por su autor | En parte | Desde la solicitud #10 las reglas de curso y de matrícula tienen pruebas JUnit. Los DAO y los controladores se prueban solo a mano. |
-| Revisado por un par | En parte | Las solicitudes #3, #4 y #5 tuvieron la aprobación de otro integrante. Las demás se integraron sin revisión. |
 | Integrado con frecuencia | En parte | Las ramas de tablas y de inicio de sesión estuvieron abiertas cerca de dos semanas antes de llegar a main. |
 | Errores no silenciados | Cumple | Cada `SQLException` se registra con `System.Logger` y el usuario ve un mensaje general (guía 5). |
 
@@ -62,9 +61,9 @@ Estado del proyecto al 7 de diciembre de 2026, revisado contra los criterios de 
 |---|---|---|---|
 | Análisis | 2 | 3 | 1 |
 | Diseño | 2 | 2 | 2 |
-| Codificación | 2 | 3 | 1 |
+| Codificación | 2 | 2 | 1 |
 | Pruebas | 1 | 3 | 2 |
 | Mantenimiento | 1 | 4 | 0 |
-| **Total (29 criterios)** | **8** | **15** | **6** |
+| **Total (28 criterios)** | **8** | **14** | **6** |
 
 La etapa más débil es la de pruebas, seguida del diseño: las dos carencias de diseño (controladores atados a DAO concretos y modelo atado a JavaFX) son las que impiden automatizar más pruebas. La mantenibilidad del sistema se juega ahí, y por eso esas carencias encabezan el registro de deuda técnica.

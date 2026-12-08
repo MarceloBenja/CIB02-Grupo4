@@ -34,6 +34,10 @@ Esta carpeta reúne la documentación que exige la entrega final de la Semana 15
 | `planificacion/Plan_del_Proyecto.md` | EDT, estimación por tres puntos, red PERT con la ruta crítica y las holguras, cronograma de Gantt y seguimiento al 8 de diciembre. |
 | `planificacion/EDT.png`, `Red_PERT.png`, `Gantt.png` | Imágenes del plan para el documento de sustentación (punto 8.1). |
 | `planificacion/plan.py` | Calcula la red y dibuja las tres imágenes; se vuelve a ejecutar cuando cambia una estimación. |
+| `scrum/Linear_Backlog.png` | Historias pendientes del product backlog en Linear, con su prioridad y sus puntos (punto 8.3.8 del documento). |
+| `scrum/Linear_Sprint2_Historias.png`, `Linear_Sprint2_Progreso.png` | Sprint 2 en Linear: historias y tareas con sus puntos y solicitudes de GitHub, y el gráfico de alcance contra puntos terminados (19 de 22). |
+| `scrum/Linear_Historia_HU02.png` | Historia HU-02 con sus criterios de aceptación, la definición de terminado y la solicitud #4 enlazada. |
+| `scrum/Linear_Revision_Sprint2.png` | Revisión del Sprint 2 publicada como actualización del proyecto en Linear. |
 | `despliegue/Jar_Construccion.png` | Salida de `.\mvnw.cmd clean package`: `maven-shade-plugin` incluye JavaFX y el driver de SQL Server en el `.jar` y termina con BUILD SUCCESS (guía 11). |
 | `despliegue/Jar_Ejecucion_Consola.png` | El `.jar` ejecutado con `java` en una carpeta fuera del proyecto: con `java -cp` y la clase `App` falta JavaFX; con `java -jar`, que arranca por `Launcher`, la aplicación abre. |
 | `despliegue/Jar_Inicio_Sesion.png` | Ventana de inicio de sesión abierta desde el `.jar`, sin IntelliJ ni Maven. |

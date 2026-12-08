@@ -10,6 +10,12 @@ Esta carpeta reúne la documentación que exige la entrega final de la Semana 15
 
 | Archivo | Qué es |
 |---|---|
-| `SistemaAcademicoUNI.vpp` | Proyecto de Visual Paradigm Community Edition 18.1. Por ahora tiene los dos diagramas de casos de uso de negocio de la guía 9; se completará con los siete diagramas UML de la entrega final. |
+| `SistemaAcademicoUNI.vpp` | Proyecto de Visual Paradigm Community Edition 18.1. Tiene los casos de uso de negocio de la guía 9 y los casos de uso de sistema, la secuencia y los componentes de la guía 10. Para la entrega final faltan los diagramas de paquetes, actividades y estados. |
 | `uml/Negocio_Gestion_Academica.png` | Diagrama de casos de uso de negocio del caso guiado de la guía 9. |
 | `uml/Negocio_Matricula_Universitaria.png` | Diagrama de casos de uso de negocio del Sistema de Matrícula: actores Ingresante y Estudiante, trabajadores Responsable de registros académicos y Docente, cuatro procesos de negocio y la verificación de vacantes y cruces incluida en la matrícula. |
+| `uml/Sistema_Matricula.png` | Casos de uso de sistema del caso guiado de la guía 10, con una relación include de Matricular curso a Validar deuda y una extend de Emitir constancia a Modificar matrícula. |
+| `uml/Secuencia_Registrar_Matricula.png` | Secuencia del caso guiado: vista, controlador, DAO y base de datos al registrar una matrícula. |
+| `uml/Arquitectura_Sistema_Academico.png` | Componentes del caso guiado: Vista, Controlador, Acceso a datos y Base de datos con sus interfaces. |
+| `uml/Sistema_Matricula_Universitaria.png` | Casos de uso de sistema del Sistema de Matrícula (CU-01 a CU-10): Registrar matrícula incluye Verificar cruce de horarios; Emitir constancia extiende Registrar matrícula y Exportar lista extiende Consultar lista de matriculados. |
+| `uml/Secuencia_Registrar_Curso.png` | Secuencia de CU-07 al registrar un curso, tal como la implementan `CursoController.onGuardar`, `CursoDAO.insertar` y `CursoDAO.listar`. |
+| `uml/Arquitectura_Sistema_Matricula.png` | Componentes de la aplicación: vistas FXML, controladores, acceso a datos y SQL Server por JDBC, más el modelo que usan los controladores y los DAO. |

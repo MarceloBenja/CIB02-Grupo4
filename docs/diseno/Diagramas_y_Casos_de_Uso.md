@@ -22,6 +22,65 @@ Las bibliotecas externas no se dibujan. JavaFX la usan `App`, los controladores 
 
 Procesos del negocio de matrícula de la FIEE, con o sin sistema. El ingresante y el estudiante se matriculan, y la matrícula incluye verificar vacantes y cruces de horario; el estudiante también anula matrículas, pide constancias y participa en la oferta de cursos del periodo. El responsable de registros académicos y el docente son trabajadores del negocio: el responsable atiende los cuatro procesos y el docente participa en la oferta de cursos. Es el contexto del sistema: la versión 1.0 automatiza la matrícula y la oferta de cursos (diagrama siguiente), y el resto de los procesos queda en el plan de mantenimiento.
 
+### Especificación de los casos de uso de negocio
+
+Cada caso de uso de negocio se especifica con la ficha de la Sesión 05, adaptada al negocio: en lugar del actor principal se nombran los actores y los trabajadores de negocio, el flujo cuenta cómo trabaja la facultad, con o sin sistema, y la última fila dice qué parte automatiza la versión 1.0.
+
+| CUN-01 | Matricular en el periodo (proceso de negocio) |
+|---|---|
+| **Actores** | Ingresante, en su primera matrícula, y estudiante. |
+| **Trabajadores** | Responsable de registros académicos. |
+| **Precondición** | La oferta está publicada (CUN-04) y el periodo de matrícula, abierto. |
+| **Flujo básico** | 1. El estudiante revisa la oferta y elige las secciones que quiere llevar.<br>2. Se verifican vacantes y cruce de horarios de cada sección (CUN-05).<br>3. Se revisa que el total no pase de 22 créditos en el periodo.<br>4. Se registra la matrícula y la sección queda con una vacante menos.<br>5. El estudiante sabe en el momento en qué cursos quedó matriculado. |
+| **Flujos alternativos** | 1a. En la oficina, el responsable de registros puede matricularlo.<br>2a. Sin vacante o con cruce, no se registra y puede elegir otra sección.<br>3a. Si pasaría de 22 créditos, no se registra y se le indica el total. |
+| **Postcondición** | El estudiante queda matriculado en secciones con vacantes, sin cruces y dentro del límite de créditos. |
+| **Criterio de aceptación** | Nadie queda matriculado en una sección llena: si dos estudiantes piden a la vez la última vacante, solo uno la obtiene. |
+| **En la versión 1.0** | Automatizado con CU-02 Registrar matrícula, salvo el cruce de horarios (HU-05) y las fechas del periodo (HU-09). |
+
+| CUN-02 | Anular matrícula (proceso de negocio) |
+|---|---|
+| **Actores** | Estudiante. |
+| **Trabajadores** | Responsable de registros académicos. |
+| **Precondición** | El estudiante tiene una matrícula activa y el periodo de modificación está abierto. |
+| **Flujo básico** | 1. El estudiante pide anular su matrícula en un curso.<br>2. Se comprueba que la matrícula esté activa y dentro del plazo.<br>3. La matrícula pasa a anulada sin borrarse, para conservar el historial.<br>4. La sección recupera la vacante.<br>5. El estudiante recibe la confirmación de la anulación. |
+| **Flujos alternativos** | 2a. Si el plazo terminó, la anulación no procede y se le explica el motivo.<br>2b. Si la matrícula ya estaba anulada, no cambia nada y se le informa. |
+| **Postcondición** | La matrícula queda anulada, la vacante vuelve a la sección y el estudiante puede matricularse de nuevo en el curso (CUN-01). |
+| **Criterio de aceptación** | Toda anulación dentro del plazo libera la vacante en el mismo momento y queda registrada. |
+| **En la versión 1.0** | Sin automatizar: pendiente como HU-10 (RF-04). La base ya admite el estado ANULADA. |
+
+| CUN-03 | Emitir constancia de matrícula (proceso de negocio) |
+|---|---|
+| **Actores** | Estudiante. |
+| **Trabajadores** | Responsable de registros académicos. |
+| **Precondición** | El estudiante tiene al menos una matrícula activa en el periodo. |
+| **Flujo básico** | 1. El estudiante pide su constancia de matrícula.<br>2. Se reúnen sus cursos, secciones, horarios y créditos con matrícula activa.<br>3. Se emite la constancia con la fecha de emisión.<br>4. El estudiante la recibe y la presenta donde se la pidan. |
+| **Flujos alternativos** | 2a. Si no tiene matrículas activas, no se emite y se le indica el motivo.<br>2b. Los cursos con matrícula anulada no aparecen en la constancia. |
+| **Postcondición** | El estudiante tiene una constancia que refleja solo sus matrículas activas. |
+| **Criterio de aceptación** | La constancia coincide con las matrículas activas del estudiante y no obliga a ir a ventanilla. |
+| **En la versión 1.0** | Sin automatizar: pendiente como HU-06 (RF-03); en el menú figura como opción en construcción. |
+
+| CUN-04 | Ofertar cursos del periodo (proceso de negocio) |
+|---|---|
+| **Actores** | Estudiante, que consulta la oferta publicada. |
+| **Trabajadores** | Responsable de registros académicos, que arma la oferta, y docente, que dicta las secciones. |
+| **Precondición** | Está definido el periodo académico, por ejemplo el 2026-2. |
+| **Flujo básico** | 1. El responsable registra los cursos con su código, nombre, créditos y ciclo.<br>2. Abre las secciones de cada curso con su docente, capacidad y horario.<br>3. Cada docente queda asignado a sus secciones y conoce su horario.<br>4. Se publica la oferta y el estudiante la consulta antes de matricularse. |
+| **Flujos alternativos** | 1a. Si ya existe un curso con ese código, no se duplica.<br>1b. Un curso que ya tiene secciones no se elimina.<br>2a. No se repite la letra de sección de un curso en el mismo periodo. |
+| **Postcondición** | La oferta del periodo queda publicada y cada sección empieza con tantas vacantes como su capacidad. |
+| **Criterio de aceptación** | Antes de matricularse, el estudiante ve todas las secciones del periodo con su docente, horario y vacantes. |
+| **En la versión 1.0** | En parte: los cursos con CU-07 y la consulta con CU-01; las secciones y los horarios se cargan con scripts (HU-11). |
+
+| CUN-05 | Verificar vacantes y cruce de horarios (incluido en CUN-01) |
+|---|---|
+| **Actores** | Ninguno directo: se ejecuta dentro de CUN-01 cada vez que se pide una sección. |
+| **Trabajadores** | Responsable de registros académicos, cuando la matrícula se hace en la oficina. |
+| **Precondición** | Hay un pedido de matrícula en una sección del periodo (paso 2 de CUN-01). |
+| **Flujo básico** | 1. Se revisa que la sección tenga al menos una vacante.<br>2. Se compara su horario con el de las matrículas activas del estudiante.<br>3. Si hay vacante y no hay cruce, la matrícula continúa en CUN-01. |
+| **Flujos alternativos** | 1a. Si no hay vacantes, el pedido se rechaza con ese motivo.<br>2a. Si hay cruce, el pedido se rechaza indicando con qué curso, día y hora.<br>2b. Si una clase termina a la hora en que empieza la otra, no cuenta como cruce. |
+| **Postcondición** | El pedido queda aceptado o rechazado con su motivo; no cambia ningún dato. |
+| **Criterio de aceptación** | Ninguna matrícula deja una sección con vacantes negativas ni se cruza con otra matrícula activa del mismo estudiante. |
+| **En la versión 1.0** | En parte: las vacantes se revisan dentro de la transacción de CU-02 (ReglasMatricula); el cruce de horarios queda para HU-05. |
+
 ## 3. Diagrama de casos de uso del sistema
 
 ![Diagrama de casos de uso del sistema](../uml/Casos_de_Uso_Sistema_Matricula.png)

@@ -1,0 +1,9 @@
+/* Secciones sin vacantes: texto gris para distinguirlas a simple vista (HU-03). */
+.table-row-cell:sin-vacantes {
+    -fx-text-background-color: #9a9a9a;
+}
+
+/* Al seleccionarlas, el texto vuelve al color normal de la selección para que se lea. */
+.table-row-cell:sin-vacantes:selected {
+    -fx-text-background-color: -fx-selection-bar-text;
+}

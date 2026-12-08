@@ -18,6 +18,8 @@
                 <MenuItem text="Salir" onAction="#onSalir"/>
             </Menu>
             <Menu text="Oferta académica">
+                <MenuItem text="Consultar oferta" onAction="#onConsultarOferta"/>
+                <SeparatorMenuItem/>
                 <MenuItem fx:id="itemCursos" text="Cursos" onAction="#onCursos"/>
                 <MenuItem fx:id="itemSecciones" text="Secciones y horarios" onAction="#onEnConstruccion"/>
             </Menu>

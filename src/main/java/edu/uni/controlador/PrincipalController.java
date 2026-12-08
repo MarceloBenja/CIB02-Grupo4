@@ -18,6 +18,7 @@ public class PrincipalController {
     private static final System.Logger LOG = System.getLogger(PrincipalController.class.getName());
     private static final String VISTA_CURSOS = "/edu/uni/vista/Curso.fxml";
     private static final String VISTA_MATRICULA = "/edu/uni/vista/Matricula.fxml";
+    private static final String VISTA_OFERTA = "/edu/uni/vista/Oferta.fxml";
 
     @FXML private BorderPane panelPrincipal;
     @FXML private Label lblSesion;
@@ -65,6 +66,17 @@ public class PrincipalController {
         String opcion = ((MenuItem) evento.getSource()).getText();
         Avisos.mostrar(Alert.AlertType.INFORMATION,
                 "La opción \"" + opcion + "\" estará disponible en un próximo sprint.");
+    }
+
+    /** Muestra la consulta de la oferta académica, disponible para todos los roles (HU-03). */
+    @FXML
+    private void onConsultarOferta() {
+        try {
+            mostrarVista(VISTA_OFERTA);
+        } catch (IOException e) {
+            LOG.log(System.Logger.Level.ERROR, "No se pudo abrir la vista de la oferta", e);
+            Avisos.mostrar(Alert.AlertType.ERROR, "No se pudo abrir la consulta de la oferta.");
+        }
     }
 
     /** Muestra el mantenimiento de cursos en el centro de la ventana principal. */

@@ -33,4 +33,35 @@ final class Columnas {
         columna.setCellValueFactory(
                 celda -> new ReadOnlyObjectWrapper<>(valor.applyAsInt(celda.getValue())));
     }
+
+    /**
+     * Crea una columna de texto.
+     *
+     * @param titulo encabezado de la columna
+     * @param ancho ancho preferido en píxeles
+     * @param valor dato de la fila que se muestra
+     * @return la columna lista para agregar a la tabla
+     */
+    static <S> TableColumn<S, String> texto(String titulo, double ancho,
+            Function<S, String> valor) {
+        TableColumn<S, String> columna = new TableColumn<>(titulo);
+        columna.setPrefWidth(ancho);
+        texto(columna, valor);
+        return columna;
+    }
+
+    /**
+     * Crea una columna numérica.
+     *
+     * @param titulo encabezado de la columna
+     * @param ancho ancho preferido en píxeles
+     * @param valor dato de la fila que se muestra
+     * @return la columna lista para agregar a la tabla
+     */
+    static <S> TableColumn<S, Integer> numero(String titulo, double ancho, ToIntFunction<S> valor) {
+        TableColumn<S, Integer> columna = new TableColumn<>(titulo);
+        columna.setPrefWidth(ancho);
+        numero(columna, valor);
+        return columna;
+    }
 }

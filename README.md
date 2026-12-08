@@ -122,6 +122,30 @@ Abrir `db.properties` y escribir en `db.clave` la contraseña del paso 5. Si su 
 
 La aplicación busca `db.properties` en la carpeta desde la que se ejecuta, que debe ser la carpeta del proyecto.
 
+### 8. Generar y ejecutar el archivo .jar
+
+El `pom.xml` usa `maven-shade-plugin` para armar un solo `.jar` con la aplicación, JavaFX y el driver de SQL Server (guía 11). Para generarlo, en la carpeta del proyecto:
+
+```powershell
+.\mvnw.cmd clean package
+```
+
+El paquete queda en `target\sistema-matricula-1.0-SNAPSHOT.jar` (unos 11 MB). El otro archivo, `original-sistema-matricula-1.0-SNAPSHOT.jar`, solo tiene las clases del proyecto y no sirve para ejecutar.
+
+Para instalarlo en otra computadora basta con JDK 21 y SQL Server preparado como en los pasos 5 y 6:
+
+1. Copiar el `.jar` a una carpeta cualquiera.
+2. Poner en esa misma carpeta un `db.properties` con los datos de conexión de esa computadora.
+3. Abrir una terminal en la carpeta y ejecutar:
+
+```powershell
+java -jar sistema-matricula-1.0-SNAPSHOT.jar
+```
+
+Debe abrirse la ventana de inicio de sesión. En la consola aparece la advertencia `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'`: es normal, porque JavaFX se carga desde el classpath y no como módulo, y no impide usar la aplicación.
+
+El `.jar` lleva las bibliotecas nativas de JavaFX del sistema operativo en el que se generó. Uno generado en Windows funciona en cualquier Windows con JDK 21; para Linux o macOS hay que generarlo en ese sistema. Por eso el `.jar` no se sube al repositorio: cada quien lo genera con el comando anterior.
+
 ### Problemas frecuentes
 
 | Mensaje | Causa | Solución |
@@ -133,6 +157,8 @@ La aplicación busca `db.properties` en la carpeta desde la que se ejecuta, que 
 | `The TCP/IP connection to the host localhost, port 1433 has failed` | TCP/IP desactivado o servicio detenido. | Paso 5, puntos 3 y 4. |
 | `Login failed for user 'sa'` | Autenticación mixta desactivada o contraseña distinta. | Paso 5, puntos 1 y 2, y revisar `db.clave`. |
 | Un cambio en un `.fxml` no aparece al ejecutar | Quedó una versión compilada anterior. | `.\mvnw.cmd clean verify` o *Build*, *Rebuild Project*. |
+| `Error: JavaFX runtime components are missing` (o `faltan los componentes de JavaFX runtime`) | Se ejecutó la clase `edu.uni.App` directamente, por ejemplo con `java -cp`. | Ejecutar con `java -jar`, que arranca por `edu.uni.Launcher` (paso 8). |
+| `'java' no se reconoce como nombre de un cmdlet` | La carpeta `bin` del JDK no está en el `Path`. | Agregar `%JAVA_HOME%\bin` al `Path` o escribir la ruta completa de `java.exe`. |
 
 ## Backup de la base de datos
 

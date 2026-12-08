@@ -19,7 +19,11 @@ Esta carpeta reúne la documentación que exige la entrega final de la Semana 15
 | `uml/Sistema_Matricula_Universitaria.png` | Casos de uso de sistema del Sistema de Matrícula (CU-01 a CU-10): Registrar matrícula incluye Verificar cruce de horarios; Emitir constancia extiende Registrar matrícula y Exportar lista extiende Consultar lista de matriculados. |
 | `uml/Secuencia_Registrar_Curso.png` | Secuencia de CU-07 al registrar un curso, tal como la implementan `CursoController.onGuardar`, `CursoDAO.insertar` y `CursoDAO.listar`. |
 | `uml/Arquitectura_Sistema_Matricula.png` | Componentes de la aplicación: vistas FXML, controladores, acceso a datos y SQL Server por JDBC, más el modelo que usan los controladores y los DAO. |
-| `calidad/Casos_de_Prueba.md` | Casos de prueba de HU-02 (registrar un curso) y de RF-01 con HU-04.1 y HU-04.3 (confirmar una matrícula), diseñados con partición de equivalencia y valores límite, con el resultado de su ejecución en JUnit. |
+| `calidad/Casos_de_Prueba.md` | Casos de prueba de HU-02 (registrar un curso) y de RF-01 con HU-04.1 y HU-04.3 (confirmar una matrícula), diseñados con partición de equivalencia y valores límite; pruebas de integración de la matrícula con SQL Server, incluidos dos pedidos simultáneos por la última vacante, y casos de aceptación ejecutados en la aplicación. |
+| `calidad/capturas/Matricula_Estudiante.png` | Pantalla de matrícula de la estudiante de prueba `20261001A`: su código fijo, la oferta 2026-2 con vacantes y horario, sus cursos y sus créditos (CA-01). |
+| `calidad/capturas/Matricula_Confirmar.png`, `Matricula_Registrada_Aviso.png`, `Matricula_Registrada.png` | Confirmación antes de matricular, aviso de matrícula registrada y la pantalla actualizada (CA-02 y CA-05). |
+| `calidad/capturas/Matricula_Sin_Vacantes.png`, `Matricula_Repetida.png` | Rechazos por sección sin vacantes y por curso ya matriculado (CA-03 y CA-04). |
+| `calidad/capturas/Matricula_Registros.png` | El responsable de registros busca a una estudiante por su código (CA-06). |
 | `calidad/Autoevaluacion.md` | Estado del proyecto frente a 28 criterios de análisis, diseño, codificación, pruebas y mantenimiento, con la evidencia o la carencia de cada uno. |
 | `calidad/Deuda_Tecnica.md` | Registro de siete deudas técnicas priorizadas, con el costo de convivir con cada una y el de resolverla. |
 | `planificacion/Plan_del_Proyecto.md` | EDT, estimación por tres puntos, red PERT con la ruta crítica y las holguras, cronograma de Gantt y seguimiento al 7 de diciembre. |

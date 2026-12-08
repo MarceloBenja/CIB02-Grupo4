@@ -84,6 +84,8 @@ export JAVA_HOME=/ruta/al/jdk-21
 
 La compilación termina con `BUILD SUCCESS` y deja el archivo `target/sistema-matricula-1.0-SNAPSHOT.jar`. Es el mismo comando que ejecuta GitHub Actions en cada solicitud de fusión.
 
+`verify` también ejecuta las pruebas JUnit. Si la carpeta tiene `db.properties` (paso 6) y la base `UNI_Matricula`, corren además las 5 pruebas de integración de la matrícula contra SQL Server: crean sus propios datos en el periodo 2099-1 y los borran al terminar. Sin `db.properties`, como en GitHub Actions, esas 5 se omiten.
+
 ### 4. Abrir el proyecto en IntelliJ IDEA
 
 1. *File*, *Open* y elegir la carpeta `CIB02-Grupo4`. IntelliJ la reconoce como proyecto Maven por el `pom.xml`.

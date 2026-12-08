@@ -131,7 +131,7 @@ Las barras oscuras son la ruta crítica; las claras tienen holgura, dibujada con
 | H · Matrícula | Terminada | Pantalla y transacción de matrícula en main (solicitud #13): HU-04.1, HU-04.2 y el límite de créditos de HU-04.3. El periodo de matrícula de HU-04.3 espera a HU-09 |
 | I · Diagramas UML | Terminada | Los 7 tipos en `SistemaMatriculaUniversitaria.vpp` y las fichas de CU-01, CU-02 y CU-07 (solicitud #16) |
 | J · Pruebas | En curso | 64 pruebas JUnit, 5 de ellas de integración con SQL Server, y 10 casos de aceptación: 6 de la matrícula y 4 de la consulta de la oferta. Faltan las de cursos con la base |
-| K · Empaquetado y respaldo | En curso | `.jar` listo (solicitud #9); falta `UNI_Matricula.bak` |
+| K · Empaquetado y respaldo | Terminada | `.jar` con su guía de instalación (solicitud #9) y `UNI_Matricula.bak`, restaurado y probado con las 64 pruebas (solicitud #17) |
 | L · Documento de sustentación | En curso | Avance de la Semana 10 (puntos 1 a 7) |
 
-El proyecto va atrasado respecto de la línea base: G, H y J están en la ruta crítica y el plan las cerraba en la Semana 14. H se cerró el 7 de diciembre y G el 8, ya en la Semana 15; J sigue abierta. Como acelerar una actividad que no es crítica no adelanta la entrega, el trabajo de los días que quedan va primero a J. I también se cerró el 8; L avanza en paralelo porque tiene holgura.
+El proyecto va atrasado respecto de la línea base: G, H y J están en la ruta crítica y el plan las cerraba en la Semana 14. H se cerró el 7 de diciembre y G el 8, ya en la Semana 15; J sigue abierta. Como acelerar una actividad que no es crítica no adelanta la entrega, el trabajo de los días que quedan va primero a J. I y K también se cerraron el 8; el respaldo se adelantó porque las pruebas que faltan en J no cambian la base. L avanza en paralelo porque tiene holgura.

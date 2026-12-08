@@ -10,6 +10,7 @@ Esta carpeta reúne la documentación que exige la entrega final de la Semana 15
 
 | Archivo | Qué es |
 |---|---|
+| `Grupo4_ZumaetaTiburcioAriasChoque_ProyectoSoftware.docx` | Documento de sustentación de la versión 1.0, puntos 1 a 10: carátula, objetivo, descripción del proyecto, necesidades, Scrum, y del punto 8 la planificación, los requerimientos, los diagramas UML, el desarrollo, las pruebas, el despliegue y el mantenimiento, más las conclusiones y la bibliografía. Reúne en un solo archivo lo que detallan las demás carpetas. |
 | `SistemaMatriculaUniversitaria.vpp` | Proyecto de Visual Paradigm Community Edition 18.1 con los ocho diagramas del sistema: los siete tipos que pide la entrega final, con secuencia para CU-02 y CU-07. Todos corresponden al alcance construido. |
 | `diseno/Diagramas_y_Casos_de_Uso.md` | Cada diagrama con su descripción breve y la especificación de CU-01, CU-02 y CU-07 en el formato de la Sesión 05 (punto 8.3 del documento). |
 | `uml/Paquetes_Sistema_Matricula.png` | Paquetes Java del proyecto con sus clases y dependencias: `edu.uni`, `controlador`, `vista`, `datos`, `modelo` y `demo`. |

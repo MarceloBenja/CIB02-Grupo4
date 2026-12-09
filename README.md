@@ -35,6 +35,7 @@ CIB02-Grupo4/
 ├── src/                    código fuente Java (main) y pruebas JUnit (test)
 ├── db-backup/              respaldo .bak de la base de datos y scripts de creación
 ├── docs/                   diagramas UML, plan del proyecto, pruebas y despliegue
+├── web/                    ejercicio de la Semana 11 (HTML, CSS y JavaScript); no es parte de la versión 1.0
 ├── db.properties.example   formato del archivo de conexión
 ├── pom.xml
 └── README.md

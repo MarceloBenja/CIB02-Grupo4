@@ -53,7 +53,7 @@ Cada caso de uso de negocio se especifica con la ficha de la Sesión 05, adaptad
 | **Actores** | Estudiante. |
 | **Trabajadores** | Responsable de registros académicos. |
 | **Precondición** | El estudiante tiene al menos una matrícula activa en el periodo. |
-| **Flujo básico** | 1. El estudiante pide su constancia de matrícula.<br>2. Se reúnen sus cursos, secciones, horarios y créditos con matrícula activa.<br>3. Se emite la constancia con la fecha de emisión.<br>4. El estudiante la recibe y la presenta donde se la pidan. |
+| **Flujo básico** | 1. El estudiante pide su constancia de matrícula.<br>2. Se reúnen sus cursos, secciones, horarios y créditos con matrícula activa.<br>3. Se emite la constancia con la fecha de emisión y un código de verificación único (RF-03).<br>4. El estudiante la recibe y la presenta donde se la pidan. |
 | **Flujos alternativos** | 2a. Si no tiene matrículas activas, no se emite y se le indica el motivo.<br>2b. Los cursos con matrícula anulada no aparecen en la constancia. |
 | **Postcondición** | El estudiante tiene una constancia que refleja solo sus matrículas activas. |
 | **Criterio de aceptación** | La constancia coincide con las matrículas activas del estudiante y no obliga a ir a ventanilla. |

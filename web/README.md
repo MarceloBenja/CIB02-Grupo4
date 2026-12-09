@@ -1,6 +1,8 @@
-# Prototipo del portal web
+# Prototipo web (ejercicio de la Semana 11)
 
-Prototipo funcional de la vista **Oferta académica** del portal web del estudiante, que corresponde al caso de uso CU-01 (Consultar oferta académica). El portal complementa a la aplicación de escritorio: el estudiante consulta desde el navegador y la oficina de registros sigue trabajando en JavaFX, ambos sobre la misma base de datos `UNI_Matricula`.
+> **No es parte de la versión 1.0.** El software entregado es solo la aplicación de escritorio JavaFX de `src/`. Esta carpeta guarda el ejercicio de la sesión de desarrollo de aplicaciones web de la Semana 11 y no se conecta con la aplicación ni con la base de datos.
+
+Prototipo de la vista **Oferta académica** de un posible portal web del estudiante, sobre el caso de uso CU-01 (Consultar oferta académica). En la Semana 11 se planteó que el estudiante consultara desde el navegador mientras la oficina de registros seguía en JavaFX; la entrega final se quedó solo con la aplicación de escritorio.
 
 ## Cómo abrirlo
 
